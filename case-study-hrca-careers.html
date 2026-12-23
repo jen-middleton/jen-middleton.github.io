@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spotting an unmet need in the search data | Jen Middleton</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#223a5e;--gold:#c1863a;--paper:#f7f6f3;--parch:#efeee8;--text:#17191c;--muted:#6c6f74;--border:#e4e2db}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.banner{background:#fff6df;color:#7a5a1e;text-align:center;font-size:12.5px;padding:7px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 32px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:14px}
+.topbar a{text-decoration:none;font-weight:600;color:var(--navy)}
+.topbar span{color:var(--muted)}
+.hero{padding:44px 0 0}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{font-size:clamp(34px,5vw,54px);font-weight:600;letter-spacing:-.035em;line-height:1.06;margin:14px 0 20px;max-width:19ch}
+.lede{font-size:19px;color:#3b3e43;max-width:60ch;margin:0}
+.kstats{display:flex;flex-wrap:wrap;gap:44px;margin:34px 0 0;padding-top:26px;border-top:1px solid var(--border)}
+.kstats .n{font-size:38px;font-weight:700;color:var(--navy);letter-spacing:-.03em;line-height:1}
+.kstats .l{font-size:13.5px;color:var(--muted);margin-top:8px;max-width:20ch;line-height:1.4}
+.cover{margin:44px 0 0;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(34,58,94,.45);background:#fff;border:1px solid var(--border)}
+.chrome{height:32px;background:#eceae5;display:flex;align-items:center;gap:7px;padding:0 14px}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#d3cfc7;display:block}
+.chrome b{margin-left:12px;font-weight:500;font-size:12px;color:var(--muted);background:#fff;border-radius:6px;padding:2px 12px}
+.cover>img{display:block;width:100%;height:auto}
+.cover.clip .shot{height:430px;background-position:top center;background-size:100% auto;background-repeat:no-repeat}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:56px 0 0}
+.glance .k,.sec .k{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+.glance p{margin:0;font-size:15.5px;color:#2c2f33}
+.sec{display:grid;grid-template-columns:180px 1fr;gap:40px;padding:64px 0 0}
+.sec .k{padding-top:9px}
+.sec h3{font-size:27px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:0 0 14px}
+.sec p{margin:0 0 14px;font-size:17px;color:#2c2f33;max-width:64ch}
+.list{list-style:none;margin:6px 0 14px;padding:0;counter-reset:n}
+.list li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:10px;padding:16px 0;border-top:1px solid var(--border)}
+.list li:last-child{border-bottom:1px solid var(--border)}
+.list li::before{content:counter(n,decimal-leading-zero);color:var(--gold);font-weight:700;font-size:14px;padding-top:2px}
+.list b{display:block;font-size:17px;font-weight:600;margin-bottom:2px}
+.list span{font-size:15.5px;color:#3b3e43}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px}
+.cols>div{border-top:3px solid var(--navy);padding-top:12px}
+.cols>div:nth-child(2){border-top-color:var(--gold)}
+.cols>div:nth-child(3){border-top-color:#b0563f}
+.cols b{display:block;font-size:16.5px;margin-bottom:4px}
+.cols span{font-size:15px;color:#3b3e43;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px 32px;margin-top:6px}
+.two div{padding:12px 0;border-top:1px solid var(--border)}
+.two b{display:block;font-size:15.5px;color:var(--navy)}
+.two span{font-size:14.5px;color:#3b3e43}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.chips span{font-size:13px;font-weight:600;border-radius:40px;padding:5px 13px;background:#fff;border:1px solid var(--border);color:var(--navy)}
+.venn{display:flex;align-items:center;gap:28px;margin-top:18px}
+.venn svg{width:340px;flex:none}
+.venn p{font-size:15px;color:var(--muted);margin:0}
+.flow{list-style:none;margin:6px 0 0;padding:0;position:relative}
+.flow::before{content:"";position:absolute;left:17px;top:18px;bottom:28px;width:2px;background:var(--border)}
+.flow li{display:grid;grid-template-columns:36px 1fr auto;gap:16px;align-items:start;padding:0 0 16px;position:relative}
+.flow .dot{width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px;z-index:1}
+.flow b{display:block;margin:6px 0 0;font-size:16.5px}
+.flow span{font-size:14.5px;color:var(--muted)}
+.who{font-size:12px;font-weight:600;color:var(--navy);background:var(--parch);border-radius:40px;padding:4px 11px;margin-top:7px;white-space:nowrap}
+.who.me{background:var(--gold);color:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:10px}
+.gal figure{margin:0}
+.gal img{width:100%;height:auto;max-height:440px;object-fit:contain;background:var(--parch);border-radius:10px;display:block}
+.gal.wide{grid-template-columns:1fr}
+.gal.wide img{max-height:none;border:1px solid var(--border)}
+.gal figcaption{font-size:13.5px;color:var(--muted);margin-top:9px;line-height:1.45}
+.gal a{text-decoration:none}
+.embed{border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:0 24px 60px -30px rgba(34,58,94,.45);margin-top:10px}
+.embed iframe{display:block;width:100%;height:760px;border:0;background:#f8fafc}
+.note{font-size:13.5px;color:var(--muted);margin-top:10px}
+.todo{background:#fff6df;border:1px dashed var(--gold);border-radius:8px;padding:9px 13px;font-size:14px;color:#7a5a1e;margin-top:12px}
+.quote{margin:72px 0 0;padding:0 0 0 28px;border-left:3px solid var(--gold);font-size:clamp(22px,2.6vw,28px);line-height:1.35;font-weight:500;letter-spacing:-.01em;max-width:32ch;color:var(--navy)}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding:32px 0 80px;margin-top:80px;font-size:15px}
+.foot a{color:var(--navy);font-weight:600;text-decoration:none}
+.btn{background:var(--navy);color:#fff!important;padding:11px 22px;border-radius:40px}
+@media(max-width:820px){.glance,.cols,.two{grid-template-columns:1fr;gap:18px}.sec{grid-template-columns:1fr;gap:6px;padding-top:48px}.venn{flex-direction:column}.kstats{gap:26px}.embed iframe{height:600px}.cover.clip .shot{height:220px}
+.wrap{padding:0 20px}.lede{font-size:17px}.kstats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.kstats .n{font-size:27px}.kstats .l{font-size:12.5px}.chrome b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.hero{padding-top:24px}.cover{margin-top:32px}.glance{margin-top:40px}
+.flow li{grid-template-columns:36px 1fr;gap:4px 14px}.flow .who{grid-column:2;justify-self:start;margin-top:4px}
+.venn svg{width:100%;max-width:340px}.sec h3{font-size:23px}.sec p{font-size:16px}.quote{margin-top:56px;font-size:21px}
+.foot{flex-direction:column;align-items:flex-start;gap:18px}.gal img{max-height:360px}
+.cover .gal{grid-template-columns:repeat(3,1fr);gap:8px}.cover .gal.wide{grid-template-columns:1fr}.cover .gal:not(.wide) figcaption{display:none}.cover[style]{padding:12px!important}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><a href="index.html">Jen Middleton</a><span>Case study</span></div>
+<header class="hero"><div class="eyebrow">Highlands Ranch Community Association</div><h1>Spotting an unmet need in the search data</h1><p class="lede">People kept searching HRCA's site for jobs, and all we could offer was a link to a third-party job board. I made the case to HR for our own careers page, then planned, wrote, designed and built it.</p></header>
+<div class="cover"><img src="cs-assets/hrca-careers.png" alt=""></div>
+<div class="glance"><div><div class="k">Challenge</div><p>Job seekers wanted a careers page that didn't exist, so HRCA sent them off-site.</p></div><div><div class="k">Approach</div><p>Use site search data to convince HR, then own the page end to end.</p></div><div><div class="k">Outcome</div><p>A careers destination HRCA owns, keeping job seekers on its site.</p></div></div>
+<section class="sec"><div class="k">The insight</div><div><h3>The same search, over and over</h3><p>Site search and internal search data kept surfacing the same need: people wanted a careers page that did not exist. The only option was a link to a third-party job board, which sent interested job seekers away.</p></div></section>
+<section class="sec"><div class="k">The case</div><div><h3>Getting HR on board</h3><p>The page needed HR's support, so I made the case to them with the search data: job seekers were already coming to our site looking for this, and we were sending them somewhere else.</p></div></section>
+<section class="sec"><div class="k">The build</div><div><h3>Strategy, copy, design and build, end to end</h3><ol class="list"><li><div><b>Content strategy</b><span>What job seekers needed to find, and in what order.</span></div></li><li><div><b>Copy</b><span>Written to show HRCA as a place people want to work.</span></div></li><li><div><b>Design and build</b><span>Designed and built the page myself.</span></div></li></ol><p>I moved on right after launch, so there are no post-launch numbers here. What this project shows is the part that comes before results: finding the need in the data and getting buy-in to act on it.</p></div></section>
+
+<div class="foot"><a href="index.html">&larr; All case studies</a><a class="btn" href="case-study-beer-fest.html">Next: Highlands Ranch Beer Festival &rarr;</a></div>
+</div></body></html>

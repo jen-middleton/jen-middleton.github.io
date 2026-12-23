@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Example Content Brief (Template)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #0284c7;
+      --primary-light: #e0f2fe;
+      --primary-dark: #0369a1;
+      --accent: #0f766e;
+      --accent-light: #ccfbf1;
+      --warning: #b45309;
+      --warning-light: #fef3c7;
+      --status-rewrite-bg: #fef3c7;
+      --status-rewrite-text: #92400e;
+      --status-netnew-bg: #dcfce7;
+      --status-netnew-text: #166534;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #090d16;
+        --surface: #111827;
+        --surface-subtle: #1f2937;
+        --text: #f3f4f6;
+        --text-muted: #9ca3af;
+        --border: #374151;
+        --border-strong: #4b5563;
+        --primary: #38bdf8;
+        --primary-light: rgba(56, 189, 248, 0.12);
+        --primary-dark: #0284c7;
+        --accent: #2dd4bf;
+        --accent-light: rgba(45, 212, 191, 0.12);
+        --warning: #f59e0b;
+        --warning-light: rgba(245, 158, 11, 0.12);
+        --status-rewrite-bg: rgba(245, 158, 11, 0.15);
+        --status-rewrite-text: #fde68a;
+        --status-netnew-bg: rgba(34, 197, 94, 0.15);
+        --status-netnew-text: #86efac;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 32px 20px 80px;
+      font-size: 14px;
+      overflow-x: hidden;
+      overflow-wrap: break-word;
+    }
+    .container { max-width: 1100px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+    
+    /* Header */
+    .header { margin-bottom: 20px; }
+    .header-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .header-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 850px;
+    }
+
+    /* Main View Tabs (Top Navigation) */
+    .main-nav {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 24px;
+      padding-bottom: 2px;
+    }
+    .main-tab {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 10px 18px;
+      cursor: pointer;
+      position: relative;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      transition: all 0.15s ease;
+    }
+    .main-tab:hover {
+      color: var(--text);
+      background: var(--surface-subtle);
+    }
+    .main-tab.active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .main-tab.active::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px 2px 0 0;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Live URL Reference Card */
+    .reference-box {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .reference-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .reference-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .reference-url {
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      text-decoration: none;
+    }
+    .reference-url:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .mandate-text {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .mandate-text strong {
+      color: var(--primary-dark);
+    }
+
+    /* Strategy & Summary Cards Grid */
+    /* Strategic Summary Grid: Clean 3-Top / 2-Bottom Stacking (Full Width) */
+    .summary-grid, .brief-grid {
+      display: grid !important;
+      grid-template-columns: repeat(6, 1fr) !important;
+      gap: 16px !important;
+      margin-bottom: 24px !important;
+      width: 100% !important;
+    }
+    .summary-grid > .summary-card,
+    .summary-grid > .brief-card,
+    .brief-grid > .summary-card,
+    .brief-grid > .brief-card {
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .summary-grid > *:nth-child(1),
+    .summary-grid > *:nth-child(2),
+    .summary-grid > *:nth-child(3),
+    .brief-grid > *:nth-child(1),
+    .brief-grid > *:nth-child(2),
+    .brief-grid > *:nth-child(3) {
+      grid-column: span 2 !important;
+    }
+    .summary-grid > *:nth-child(4),
+    .summary-grid > *:nth-child(5),
+    .brief-grid > *:nth-child(4),
+    .brief-grid > *:nth-child(5) {
+      grid-column: span 3 !important;
+    }
+    @media (max-width: 960px) {
+      .summary-grid, .brief-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+      .summary-grid > *:nth-child(n),
+      .brief-grid > *:nth-child(n) {
+        grid-column: span 1 !important;
+      }
+      .summary-grid > *:nth-child(5),
+      .brief-grid > *:nth-child(5) {
+        grid-column: span 2 !important;
+      }
+    }
+    @media (max-width: 600px) {
+      .summary-grid, .brief-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .summary-grid > *:nth-child(n),
+      .brief-grid > *:nth-child(n) {
+        grid-column: span 1 !important;
+      }
+    }
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .summary-card-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .summary-card ul {
+      list-style: none;
+    }
+    .summary-card li {
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 6px;
+      position: relative;
+      padding-left: 14px;
+    }
+    .summary-card li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* Connective Content Ecosystem Section */
+    .ecosystem-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .ecosystem-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ecosystem-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .ecosystem-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .ecosystem-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .ecosystem-card-role {
+      font-size: 12px;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+    .ecosystem-card-link {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Role Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+    }
+    .filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .role-btn {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .role-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .role-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      flex-wrap: wrap;
+    }
+    .section-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .section-top-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-num {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .section-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .distinct-question-pill {
+      font-size: 12px;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      display: inline-block;
+      width: fit-content;
+    }
+    .section-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge-rewrite {
+      background: var(--status-rewrite-bg);
+      color: var(--status-rewrite-text);
+    }
+    .badge-netnew {
+      background: var(--status-netnew-bg);
+      color: var(--status-netnew-text);
+    }
+    .word-badge {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .section-body {
+      padding: 20px;
+    }
+    .guidance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .guidance-column {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      transition: all 0.15s ease;
+    }
+    .guidance-column.hidden {
+      display: none !important;
+    }
+    .guidance-header {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .header-ux { color: var(--primary); }
+    .header-copy { color: var(--accent); }
+    .header-seo { color: var(--warning); }
+    
+    .guidance-content {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .guidance-content p {
+      margin-bottom: 6px;
+    }
+    .guidance-content p:last-child {
+      margin-bottom: 0;
+    }
+    .guidance-content strong {
+      color: var(--text);
+    }
+    .guidance-content ul, .guidance-content ol {
+      padding-left: 16px;
+      margin-top: 4px;
+    }
+    .guidance-content li {
+      margin-bottom: 4px;
+    }
+
+    /* Asset Recommendation Banner */
+    .asset-recommendation {
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .asset-tag {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 6px;
+    }
+    .asset-tag.net-new { color: var(--status-netnew-text); }
+    .asset-tag.existing { color: var(--accent); }
+    .asset-link {
+      color: var(--primary);
+      text-decoration: underline;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      word-break: break-all;
+    }
+
+    /* Tab 2: Workflow & Production Styles */
+    .workflow-lead {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .workflow-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .workflow-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .step-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .step-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .step-owner {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-left: auto;
+    }
+    .step-body {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .step-body ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+    .step-body li {
+      margin-bottom: 4px;
+    }
+
+    /* Workflow Table */
+    .workflow-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .workflow-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    .workflow-table th {
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-weight: 700;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .workflow-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+    .workflow-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Mobile & Tablet Adjustments */
+    @media (max-width: 768px) {
+      body {
+        padding: 20px 14px 60px;
+        font-size: 13.5px;
+      }
+      .header h1 { font-size: 22px; }
+      .header-desc { font-size: 13px; }
+      .main-tab { padding: 8px 12px; font-size: 13px; }
+      .reference-box { padding: 16px; }
+      .reference-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .reference-url { font-size: 11.5px; width: 100%; display: block; overflow-x: auto; }
+      .summary-grid, .ecosystem-grid, .guidance-grid { grid-template-columns: 1fr; gap: 12px; }
+      .filter-bar { position: static; padding: 10px 12px; }
+      .section-header { padding: 14px 16px; }
+      .section-name { font-size: 15px; }
+      .section-body { padding: 16px; }
+      .workflow-step { padding: 14px 16px; }
+      .step-header { flex-wrap: wrap; }
+      .step-owner { margin-left: 0; width: 100%; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .filter-bar, .main-nav { display: none; }
+      .tab-pane { display: block !important; margin-bottom: 30px; }
+      .guidance-column { display: block !important; }
+      .section-card { page-break-inside: avoid; border: 1px solid #ccc; margin-bottom: 16px; }
+      @page { size: auto !important; }
+    }
+  
+    /* Professional Section Comments */
+    .section-comments-container {
+      margin-top: 1.25rem;
+      padding: 0.85rem 1.1rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+    }
+    .section-comments-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .section-comments-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .section-comments-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .comment-count-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #64748b;
+      background: #e2e8f0;
+      padding: 0.1rem 0.45rem;
+      border-radius: 10px;
+    }
+    .btn-toggle-composer {
+      background: #ffffff;
+      color: var(--brand-blue, #0072ce);
+      border: 1px solid var(--brand-blue, #0072ce);
+      padding: 0.3rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+    .btn-toggle-composer:hover {
+      background: var(--brand-blue, #0072ce);
+      color: #ffffff;
+    }
+    .comment-thread-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+    .comment-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 0.7rem 0.85rem;
+    }
+    .comment-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+      font-size: 0.78rem;
+    }
+    .comment-author-info {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .comment-author-name {
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .comment-role-badge {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.12rem 0.4rem;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .role-badge-ux { background: #ede9fe; color: #5b21b6; }
+    .role-badge-copy { background: #dcfce7; color: #166534; }
+    .role-badge-seo { background: #ffedd5; color: #9a3412; }
+    .role-badge-med { background: #fee2e2; color: #991b1b; }
+    .role-badge-legal { background: #e0f2fe; color: #075985; }
+    .role-badge-mktg { background: #e0e7ff; color: #3730a3; }
+    .role-badge-other { background: #f1f5f9; color: #475569; }
+
+    .comment-timestamp {
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+    .comment-body {
+      font-size: 0.83rem;
+      line-height: 1.45;
+      color: #334155;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .comment-delete-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.72rem;
+      cursor: pointer;
+      padding: 0.15rem 0.35rem;
+      border-radius: 3px;
+      transition: all 0.15s ease;
+    }
+    .comment-delete-btn:hover {
+      color: #dc2626;
+      background: #fee2e2;
+    }
+
+    /* Clean Collapsible Composer */
+    .add-comment-form {
+      display: none;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed #cbd5e1;
+    }
+    .add-comment-form.active {
+      display: flex;
+    }
+    .comment-form-row {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .comment-name-input, .comment-role-select {
+      flex: 1;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.8rem;
+      font-family: inherit;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .comment-name-input:focus, .comment-role-select:focus, .comment-textarea:focus {
+      outline: none;
+      border-color: var(--brand-blue, #0072ce);
+      box-shadow: 0 0 0 2px rgba(0, 114, 206, 0.15);
+    }
+    .comment-textarea {
+      width: 100%;
+      min-height: 55px;
+      padding: 0.5rem 0.65rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: #1e293b;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+    .comment-form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+    .btn-cancel-comment {
+      background: transparent;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-cancel-comment:hover {
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .btn-submit-comment {
+      background: var(--brand-blue, #0072ce);
+      color: #ffffff;
+      border: none;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-submit-comment:hover {
+      background: #005a9c;
+    }
+
+  </style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <div class="header-tag">Example Brief &middot; Content Strategy &amp; Production Roadmap</div>
+    <h1>[Page Title: the question this page answers]</h1>
+    <div class="header-desc">A shared content outline for UX designers, copywriters and SEO strategists. This example shows what goes where; real briefs fill each spot with research, audience insights and search data.</div>
+  </header>
+  <nav class="main-nav">
+    <button type="button" class="main-tab active" data-tab="tab-outline">Content Outline &amp; Inventory</button>
+    <button type="button" class="main-tab" data-tab="tab-workflow">Next Steps &amp; Production Workflow</button>
+  </nav>
+  <div id="tab-outline" class="tab-pane active">
+    <section class="reference-box">
+      <div class="reference-header">
+        <div class="reference-title"><span>Baseline Reference &amp; Target Question</span><span style="font-size:12px;font-weight:normal;color:var(--text-muted);">(One page owns one topic)</span></div>
+        <span class="reference-url">example.com/the-live-page-this-brief-builds-on/</span>
+      </div>
+      <div style="background:var(--surface-subtle);border-left:4px solid var(--primary);padding:12px 16px;border-radius:4px;margin-bottom:12px;">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--primary);">What distinct question does this page answer?</div>
+        <div style="font-size:15px;font-weight:700;color:var(--text);margin-top:2px;">"The one question this page exists to answer, in the reader's own words."</div>
+      </div>
+      <p class="mandate-text"><strong>Mandate for Cross-Functional Teams:</strong> The shared goal every role works toward, such as turning expert-level material into warm, plain-language explanations using simple analogies across the sections below.</p>
+    </section>
+    <section class="summary-grid">
+      <div class="summary-card"><div class="summary-card-title">Target Audience &amp; Archetypes</div><ul>
+        <li><strong>Primary Audience:</strong> Who this page is for.</li>
+        <li><strong>Stage:</strong> Where they are in their journey.</li>
+        <li><strong>Primary Archetype:</strong> <span style="background:#ccfbf1;color:#0f766e;font-weight:700;padding:1px 5px;border-radius:3px;font-size:11px;">The Researcher</span> &mdash; <em>Intent:</em> what they want from the page &bull; <em>Need:</em> the depth they expect.</li>
+        <li><strong>Secondary Archetype:</strong> <span style="background:#e0f2fe;color:#0369a1;font-weight:700;padding:1px 5px;border-radius:3px;font-size:11px;">The Worrier</span> &mdash; <em>Intent:</em> the reassurance they're looking for &bull; <em>Need:</em> how the page earns their trust.</li></ul></div>
+      <div class="summary-card"><div class="summary-card-title">Reader Pain Points</div><ul>
+        <li><strong>Emotional Friction:</strong> What makes readers anxious about this topic.</li>
+        <li><strong>Cognitive Friction:</strong> The jargon or complexity that loses them.</li>
+        <li><strong>Current Page Gaps:</strong> What the existing page gets wrong or leaves out.</li></ul></div>
+      <div class="summary-card"><div class="summary-card-title">Core Reassurance</div><ul>
+        <li><strong>Key Idea 1:</strong> The single most calming fact.</li>
+        <li><strong>Key Idea 2:</strong> The analogy that makes it click.</li>
+        <li><strong>Key Idea 3:</strong> The safety or support message to close on.</li></ul></div>
+      <div class="summary-card"><div class="summary-card-title">SEO &amp; Discoverability</div><ul>
+        <li><strong>Primary:</strong> <code>main search term</code>, <code>close variation</code></li>
+        <li><strong>Secondary:</strong> <code>related question</code>, <code>long-tail term</code></li>
+        <li><strong>Schema &amp; Intent:</strong> Page markup types, plus featured snippet and People Also Ask targets.</li></ul></div>
+      <div class="summary-card"><div class="summary-card-title">Content &amp; Density</div><ul>
+        <li><strong>Reading Level:</strong> Target grade level for plain language.</li>
+        <li><strong>Target Total:</strong> Word count range across all sections.</li>
+        <li><strong>Initial Load:</strong> How much shows before readers click to expand.</li>
+        <li><strong>Governance:</strong> Which experts review and approve.</li></ul></div>
+    </section>
+    <section class="ecosystem-box">
+      <div class="ecosystem-title">Connective Content Ecosystem (Topic Guardrails)</div>
+      <div class="ecosystem-desc">Defines exactly what this page owns, and which sibling pages own related topics, so pages link to each other instead of competing in search.</div>
+      <div class="ecosystem-grid">
+        <div class="ecosystem-card"><div class="ecosystem-card-title">Sibling Page A</div><div class="ecosystem-card-role"><strong>Exclusive Role:</strong> The related topic this page owns instead.</div><div class="ecosystem-card-link">When and why it links here.</div></div>
+        <div class="ecosystem-card"><div class="ecosystem-card-title">Sibling Page B</div><div class="ecosystem-card-role"><strong>Exclusive Role:</strong> Another neighboring topic.</div><div class="ecosystem-card-link">When and why it links here.</div></div>
+        <div class="ecosystem-card"><div class="ecosystem-card-title">Hub Page</div><div class="ecosystem-card-role"><strong>Exclusive Role:</strong> The broader topic hub.</div><div class="ecosystem-card-link">The next step for readers who want more.</div></div>
+      </div>
+    </section>
+    <section class="filter-bar">
+      <div class="filter-label">Filter Direction By Role:</div>
+      <div class="filter-group">
+        <button type="button" class="role-btn active" data-role="all">All Roles</button>
+        <button type="button" class="role-btn" data-role="ux">UX Designer</button>
+        <button type="button" class="role-btn" data-role="copy">Copywriter</button>
+        <button type="button" class="role-btn" data-role="seo">SEO &amp; Strategy</button>
+      </div>
+    </section>
+    <div class="sections-list">
+      <article class="section-card">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <div class="section-top-row"><span class="section-num">01</span><span class="section-name">Hero and Direct Answer</span></div>
+            <span class="distinct-question-pill">Target Question: The simplest version of the answer, in one or two sentences.</span>
+          </div>
+          <div class="section-badges"><span class="status-badge badge-rewrite">Rewrite</span><span class="word-badge">Target: 80 to 100 words</span></div>
+        </div>
+        <div class="section-body">
+          <div class="guidance-grid">
+            <div class="guidance-column" data-role="ux">
+              <div class="guidance-header header-ux">UX Designer Direction</div>
+              <div class="guidance-content"><p><strong>Content Behavior:</strong> How this section should look and behave, such as a callout box with the direct answer above the fold.</p><p><strong>Information Density:</strong> How much is visible on load versus tucked behind a click.</p><p><strong>Hierarchy Goal:</strong> What the reader should take away first.</p></div>
+            </div>
+            <div class="guidance-column" data-role="copy">
+              <div class="guidance-header header-copy">Copywriter Direction</div>
+              <div class="guidance-content"><p><strong>Reader Mindset:</strong> How the reader is feeling when they land here, and what they need to hear first.</p><p><strong>Core Message:</strong> The key point this section must make, in plain language, often with a simple analogy.</p></div>
+            </div>
+            <div class="guidance-column" data-role="seo">
+              <div class="guidance-header header-seo">SEO & Strategy Direction</div>
+              <div class="guidance-content"><p><strong>Target Query:</strong> The main search term this section answers.</p><p><strong>Search Result Target:</strong> The search feature we are aiming for, such as a featured snippet paragraph of 45 to 55 words.</p></div>
+            </div>
+          </div>
+          <div class="section-comments-container">
+            <div class="section-comments-header">
+              <div class="section-comments-title-group"><span class="section-comments-title">Comments</span><span class="comment-count-badge" id="count-sec-1">0</span></div>
+              <button type="button" class="btn-toggle-composer" id="toggle-btn-sec-1" onclick="toggleCommentComposer(1)">+ Add Comment</button>
+            </div>
+            <div class="comment-thread-list" id="thread-sec-1"></div>
+            <div class="add-comment-form" id="composer-sec-1">
+              <div class="comment-form-row">
+                <input type="text" class="comment-name-input" id="name-sec-1" placeholder="Name" />
+                <select class="comment-role-select" id="role-sec-1">
+                  <option value="UX Designer">UX Designer</option><option value="Copywriter">Copywriter</option><option value="SEO & Strategy">SEO & Strategy</option><option value="Medical & Clinical">Medical & Clinical</option><option value="Legal & Compliance">Legal & Compliance</option><option value="Marketing & Comms" selected>Marketing & Comms</option><option value="Stakeholder">Stakeholder</option>
+                </select>
+              </div>
+              <textarea class="comment-textarea" id="text-sec-1" placeholder="Add feedback or revision notes for Section 1..."></textarea>
+              <div class="comment-form-actions">
+                <button type="button" class="btn-cancel-comment" onclick="toggleCommentComposer(1, false)">Cancel</button>
+                <button type="button" class="btn-submit-comment" onclick="addSectionComment(1)">Post Comment</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="section-card">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <div class="section-top-row"><span class="section-num">02</span><span class="section-name">The Basics</span></div>
+            <span class="distinct-question-pill">Target Question: What the reader needs to understand before going deeper.</span>
+          </div>
+          <div class="section-badges"><span class="status-badge badge-netnew">Net-New</span><span class="word-badge">Target: 140 to 170 words</span></div>
+        </div>
+        <div class="section-body">
+          <div class="guidance-grid">
+            <div class="guidance-column" data-role="ux">
+              <div class="guidance-header header-ux">UX Designer Direction</div>
+              <div class="guidance-content"><p><strong>Content Behavior:</strong> Layout guidance, such as three simple cards that break the topic into easy pieces.</p><p><strong>Hierarchy Goal:</strong> Ease the reader in before introducing harder details.</p></div>
+            </div>
+            <div class="guidance-column" data-role="copy">
+              <div class="guidance-header header-copy">Copywriter Direction</div>
+              <div class="guidance-content"><p><strong>Reader Mindset:</strong> What might overwhelm the reader at this point.</p><p><strong>Core Message:</strong> The two or three ideas this section owns, and the analogy that makes them stick.</p></div>
+            </div>
+            <div class="guidance-column" data-role="seo">
+              <div class="guidance-header header-seo">SEO & Strategy Direction</div>
+              <div class="guidance-content"><p><strong>Target Query:</strong> Secondary search terms this section can win.</p><p><strong>AI Answer Target:</strong> How this section should be written so AI search tools can quote it accurately.</p></div>
+            </div>
+          </div>
+          <div class="section-comments-container">
+            <div class="section-comments-header">
+              <div class="section-comments-title-group"><span class="section-comments-title">Comments</span><span class="comment-count-badge" id="count-sec-2">0</span></div>
+              <button type="button" class="btn-toggle-composer" id="toggle-btn-sec-2" onclick="toggleCommentComposer(2)">+ Add Comment</button>
+            </div>
+            <div class="comment-thread-list" id="thread-sec-2"></div>
+            <div class="add-comment-form" id="composer-sec-2">
+              <div class="comment-form-row">
+                <input type="text" class="comment-name-input" id="name-sec-2" placeholder="Name" />
+                <select class="comment-role-select" id="role-sec-2">
+                  <option value="UX Designer">UX Designer</option><option value="Copywriter">Copywriter</option><option value="SEO & Strategy">SEO & Strategy</option><option value="Medical & Clinical">Medical & Clinical</option><option value="Legal & Compliance">Legal & Compliance</option><option value="Marketing & Comms" selected>Marketing & Comms</option><option value="Stakeholder">Stakeholder</option>
+                </select>
+              </div>
+              <textarea class="comment-textarea" id="text-sec-2" placeholder="Add feedback or revision notes for Section 2..."></textarea>
+              <div class="comment-form-actions">
+                <button type="button" class="btn-cancel-comment" onclick="toggleCommentComposer(2, false)">Cancel</button>
+                <button type="button" class="btn-submit-comment" onclick="addSectionComment(2)">Post Comment</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="section-card">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <div class="section-top-row"><span class="section-num">03</span><span class="section-name">Deeper Dive and Reassurance</span></div>
+            <span class="distinct-question-pill">Target Question: The follow-up question readers ask next.</span>
+          </div>
+          <div class="section-badges"><span class="status-badge badge-netnew">Net-New</span><span class="word-badge">Target: 200 to 250 words</span></div>
+        </div>
+        <div class="section-body">
+          <div class="guidance-grid">
+            <div class="guidance-column" data-role="ux">
+              <div class="guidance-header header-ux">UX Designer Direction</div>
+              <div class="guidance-content"><p><strong>Content Behavior:</strong> Progressive disclosure, such as an expandable step-by-step or diagram.</p><p><strong>Information Density:</strong> Collapsed by default so the page stays easy to scan.</p></div>
+            </div>
+            <div class="guidance-column" data-role="copy">
+              <div class="guidance-header header-copy">Copywriter Direction</div>
+              <div class="guidance-content"><p><strong>Reader Mindset:</strong> The worry behind the question.</p><p><strong>Core Message:</strong> The reassurance this section delivers, backed by expert-reviewed facts.</p></div>
+            </div>
+            <div class="guidance-column" data-role="seo">
+              <div class="guidance-header header-seo">SEO & Strategy Direction</div>
+              <div class="guidance-content"><p><strong>Target Query:</strong> People Also Ask questions to answer directly.</p><p><strong>Internal Links:</strong> Which sibling pages to link to, so each page keeps its own topic.</p></div>
+            </div>
+          </div>
+          <div class="section-comments-container">
+            <div class="section-comments-header">
+              <div class="section-comments-title-group"><span class="section-comments-title">Comments</span><span class="comment-count-badge" id="count-sec-3">0</span></div>
+              <button type="button" class="btn-toggle-composer" id="toggle-btn-sec-3" onclick="toggleCommentComposer(3)">+ Add Comment</button>
+            </div>
+            <div class="comment-thread-list" id="thread-sec-3"></div>
+            <div class="add-comment-form" id="composer-sec-3">
+              <div class="comment-form-row">
+                <input type="text" class="comment-name-input" id="name-sec-3" placeholder="Name" />
+                <select class="comment-role-select" id="role-sec-3">
+                  <option value="UX Designer">UX Designer</option><option value="Copywriter">Copywriter</option><option value="SEO & Strategy">SEO & Strategy</option><option value="Medical & Clinical">Medical & Clinical</option><option value="Legal & Compliance">Legal & Compliance</option><option value="Marketing & Comms" selected>Marketing & Comms</option><option value="Stakeholder">Stakeholder</option>
+                </select>
+              </div>
+              <textarea class="comment-textarea" id="text-sec-3" placeholder="Add feedback or revision notes for Section 3..."></textarea>
+              <div class="comment-form-actions">
+                <button type="button" class="btn-cancel-comment" onclick="toggleCommentComposer(3, false)">Cancel</button>
+                <button type="button" class="btn-submit-comment" onclick="addSectionComment(3)">Post Comment</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div id="tab-workflow" class="tab-pane">
+    <div class="workflow-lead">A step-by-step model for how design, copy and review come together, so every role knows what they own and when.</div>
+    <div class="workflow-steps">
+      <div class="workflow-step"><div class="step-header"><span class="step-badge">STEP 1</span><span class="step-title">Lo-Fi Content Map</span><span class="step-owner">UX Design Lead</span></div><div class="step-body"><p>Designers turn the outline into gray-box wireframes, with a word budget for each section.</p></div></div>
+      <div class="workflow-step"><div class="step-header"><span class="step-badge">STEP 2</span><span class="step-title">Copy Written Into the Design</span><span class="step-owner">Copywriter &amp; UX Design</span></div><div class="step-body"><p>The copywriter writes directly into the wireframes while design moves forward in parallel.</p></div></div>
+      <div class="workflow-step"><div class="step-header"><span class="step-badge">STEP 3</span><span class="step-title">3-Round Review</span><span class="step-owner">Copywriter &amp; Stakeholders</span></div><div class="step-body"><p>Draft 1 goes to stakeholders, Draft 2 addresses their feedback, and Draft 3 gets expert sign-off and is locked.</p></div></div>
+      <div class="workflow-step"><div class="step-header"><span class="step-badge">STEP 4</span><span class="step-title">Design Completion</span><span class="step-owner">UX Design Lead</span></div><div class="step-body"><p>Designers finish the high-fidelity layouts and hand off to development.</p></div></div>
+    </div>
+  </div>
+</div>
+<script>
+    // Safe Storage Wrapper (Supports SharePoint Sandboxed Iframes)
+    var memStorage = {};
+    var safeStorage = {
+      getItem: function(key) {
+        try {
+          return window.localStorage ? window.localStorage.getItem(key) : memStorage[key];
+        } catch(e) {
+          return memStorage[key] || null;
+        }
+      },
+      setItem: function(key, val) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, val);
+          }
+        } catch(e) {}
+        memStorage[key] = String(val);
+      },
+      removeItem: function(key) {
+        try {
+          if (window.localStorage) {
+            window.localStorage.removeItem(key);
+          }
+        } catch(e) {}
+        delete memStorage[key];
+      }
+    };
+
+    // Global Helper: HTML Escaping
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Role badge CSS mapper
+    function getRoleBadgeClass(role) {
+      if (!role) return 'role-badge-other';
+      if (role.includes('UX')) return 'role-badge-ux';
+      if (role.includes('Copy')) return 'role-badge-copy';
+      if (role.includes('SEO')) return 'role-badge-seo';
+      if (role.includes('Medical') || role.includes('Clinical')) return 'role-badge-med';
+      if (role.includes('Legal') || role.includes('Compliance')) return 'role-badge-legal';
+      if (role.includes('Marketing') || role.includes('Comms')) return 'role-badge-mktg';
+      return 'role-badge-other';
+    }
+
+    // Toggle Composer Form
+    function toggleCommentComposer(secNum, forceState) {
+      var composer = document.getElementById('composer-sec-' + secNum);
+      var toggleBtn = document.getElementById('toggle-btn-sec-' + secNum);
+      if (!composer) return;
+
+      var isOpen = composer.classList.contains('active');
+      var shouldOpen = (forceState !== undefined) ? forceState : !isOpen;
+
+      if (shouldOpen) {
+        composer.classList.add('active');
+        if (toggleBtn) {
+          toggleBtn.style.display = 'none';
+        }
+        var txt = document.getElementById('text-sec-' + secNum);
+        if (txt) {
+          setTimeout(function() { txt.focus(); }, 50);
+        }
+      } else {
+        composer.classList.remove('active');
+        if (toggleBtn) {
+          toggleBtn.style.display = 'inline-flex';
+        }
+      }
+    }
+
+    // Render Comments for a specific section
+    function renderComments(secNum) {
+      var threadEl = document.getElementById('thread-sec-' + secNum);
+      var countEl = document.getElementById('count-sec-' + secNum);
+      if (!threadEl || !countEl) return;
+
+      var raw = safeStorage.getItem('example_brief_comments_sec_' + secNum);
+      var comments = [];
+      try {
+        comments = raw ? JSON.parse(raw) : [];
+      } catch(e) {
+        comments = [];
+      }
+      
+      countEl.textContent = comments.length;
+      
+      if (comments.length === 0) {
+        threadEl.innerHTML = '';
+        return;
+      }
+
+      var htmlStr = '';
+      for (var i = 0; i < comments.length; i++) {
+        var c = comments[i];
+        htmlStr += '<div class="comment-item">' +
+          '<div class="comment-meta">' +
+            '<div class="comment-author-info">' +
+              '<span class="comment-author-name">' + escapeHtml(c.name) + '</span>' +
+              '<span class="comment-role-badge ' + getRoleBadgeClass(c.role) + '">' + escapeHtml(c.role) + '</span>' +
+            '</div>' +
+            '<div style="display:flex; align-items:center; gap:0.5rem;">' +
+              '<span class="comment-timestamp">' + escapeHtml(c.timestamp) + '</span>' +
+              '<button type="button" class="comment-delete-btn" onclick="deleteSectionComment(' + secNum + ',' + i + ')">Delete</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="comment-body">' + escapeHtml(c.text) + '</div>' +
+        '</div>';
+      }
+      threadEl.innerHTML = htmlStr;
+    }
+
+    // Add Comment Handler
+    function addSectionComment(secNum) {
+      var nameInput = document.getElementById('name-sec-' + secNum);
+      var roleSelect = document.getElementById('role-sec-' + secNum);
+      var textArea = document.getElementById('text-sec-' + secNum);
+
+      var name = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : 'Reviewer';
+      var role = (roleSelect && roleSelect.value) ? roleSelect.value : 'Marketing & Comms';
+      var text = (textArea && textArea.value.trim()) ? textArea.value.trim() : '';
+
+      if (!text) {
+        if (textArea) textArea.focus();
+        return;
+      }
+
+      // Save user identity globally across cards in safeStorage
+      safeStorage.setItem('example_brief_author_name', name);
+      safeStorage.setItem('example_brief_author_role', role);
+
+      var now = new Date();
+      var timeStr = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' ' + 
+                    now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+
+      var raw = safeStorage.getItem('example_brief_comments_sec_' + secNum);
+      var comments = [];
+      try {
+        comments = raw ? JSON.parse(raw) : [];
+      } catch(e) {
+        comments = [];
+      }
+
+      comments.push({
+        name: name,
+        role: role,
+        text: text,
+        timestamp: timeStr
+      });
+
+      safeStorage.setItem('example_brief_comments_sec_' + secNum, JSON.stringify(comments));
+      
+      if (textArea) textArea.value = '';
+      toggleCommentComposer(secNum, false);
+      renderComments(secNum);
+
+      // Pre-populate name across all forms on the page
+      var nameInputs = document.querySelectorAll('.comment-name-input');
+      for (var j = 0; j < nameInputs.length; j++) {
+        nameInputs[j].value = name;
+      }
+      var roleSelects = document.querySelectorAll('.comment-role-select');
+      for (var k = 0; k < roleSelects.length; k++) {
+        roleSelects[k].value = role;
+      }
+    }
+
+    // Delete Comment Handler
+    function deleteSectionComment(secNum, idx) {
+      var raw = safeStorage.getItem('example_brief_comments_sec_' + secNum);
+      if (!raw) return;
+      var comments = [];
+      try {
+        comments = JSON.parse(raw);
+        comments.splice(idx, 1);
+        safeStorage.setItem('example_brief_comments_sec_' + secNum, JSON.stringify(comments));
+      } catch(e) {}
+      renderComments(secNum);
+    }
+
+    // Initialize Page Controls & Comments on DOM Ready
+    document.addEventListener('DOMContentLoaded', function() {
+      // Top Navigation Tabs
+      var mainTabs = document.querySelectorAll('.main-tab');
+      var tabPanes = document.querySelectorAll('.tab-pane');
+
+      for (var t = 0; t < mainTabs.length; t++) {
+        mainTabs[t].addEventListener('click', function() {
+          var targetTabId = this.getAttribute('data-tab');
+          for (var i = 0; i < mainTabs.length; i++) mainTabs[i].classList.remove('active');
+          for (var j = 0; j < tabPanes.length; j++) tabPanes[j].classList.remove('active');
+          this.classList.add('active');
+          var targetPane = document.getElementById(targetTabId);
+          if (targetPane) targetPane.classList.add('active');
+        });
+      }
+
+      // Role Filter Buttons
+      var roleButtons = document.querySelectorAll('.role-btn');
+      var guidanceColumns = document.querySelectorAll('.guidance-column');
+
+      for (var r = 0; r < roleButtons.length; r++) {
+        roleButtons[r].addEventListener('click', function() {
+          var selectedRole = this.getAttribute('data-role');
+          for (var i = 0; i < roleButtons.length; i++) roleButtons[i].classList.remove('active');
+          this.classList.add('active');
+
+          for (var j = 0; j < guidanceColumns.length; j++) {
+            var col = guidanceColumns[j];
+            var colRole = col.getAttribute('data-role');
+            if (selectedRole === 'all') {
+              col.classList.remove('hidden');
+            } else {
+              if (colRole === selectedRole) {
+                col.classList.remove('hidden');
+              } else {
+                col.classList.add('hidden');
+              }
+            }
+          }
+        });
+      }
+
+      // Initialize all Section Comments
+      var savedAuthorName = safeStorage.getItem('example_brief_author_name') || '';
+      var savedAuthorRole = safeStorage.getItem('example_brief_author_role') || 'Marketing & Comms';
+
+      for (var sec = 1; sec <= 3; sec++) {
+        var nameInp = document.getElementById('name-sec-' + sec);
+        var roleSel = document.getElementById('role-sec-' + sec);
+        if (nameInp && savedAuthorName) nameInp.value = savedAuthorName;
+        if (roleSel && savedAuthorRole) roleSel.value = savedAuthorRole;
+        renderComments(sec);
+      }
+    });
+  </script>
+
+</body>
+</html>
